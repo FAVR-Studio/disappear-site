@@ -20,3 +20,12 @@ ul { padding-left: 22px; }
 .store { display: inline-block; border-radius: 12px; padding: 12px 18px; font-weight: 600; text-decoration: none; background: var(--cyan); color: var(--bg); }
 .store.soon { background: transparent; color: var(--dim); border: 1px solid #2a3b4d; }
 .card h2:first-child { margin-top: 0; }
+[hidden] { display: none !important; }
+/* The duel page: the button that copies the duel, the score and the run to beat. */
+.copy { border: 0; font: inherit; font-weight: 700; cursor: pointer; width: 100%; }
+.score { font-size: 24px; font-weight: 700; margin: 0 0 4px; overflow-wrap: anywhere; }
+.beat { margin: 0; overflow-wrap: anywhere; }
+.time { white-space: nowrap; }
+.clean { color: #8be36a; }
+.hits { color: #ff8f9c; }
+ol { padding-left: 22px; margin: 14px 0 0; }
