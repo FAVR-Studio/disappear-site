@@ -102,7 +102,9 @@
         var cs = number(), hits = number(), peek = number();
         duel.hits = hits;
         duel.total = cs + peek + HIT_STEP * hits * (hits + 1) / 2;
-        return duel.from ? duel : null;
+        // 0.7.28 could send a link without a name.
+        duel.from = duel.from || "A friend";
+        return duel;
       } catch (e) { return null; }
     }
 
