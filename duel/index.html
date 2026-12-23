@@ -59,7 +59,8 @@
   // names. Browsers keep that part to themselves, so it never reaches this website's server. The page
   // reads it here to say who is challenging whom; nothing is stored or sent. The text comes from
   // outside, so it is only ever set as text, never as HTML.
-  // The format is written by the game (game/scripts/duel_code.gd, "DU1"); the penalty for wall hits is
+  // The format is written by the game (game/scripts/duel_code.gd, "DU2"; "DU1" up to
+  // 0.7.29, where a player's random ID had 4 bytes instead of 8); the penalty for wall hits is
   // duel_store.gd's HIT_STEP and has to stay the same as there.
   (function () {
     var HIT_STEP = 50;
@@ -70,11 +71,11 @@
     }
 
     function read(text) {
-      var found = /^DU1-([A-Za-z0-9_-]+)-[0-9a-f]{8}$/.exec(text);
+      var found = /^DU([12])-([A-Za-z0-9_-]+)-[0-9a-f]{8}$/.exec(text);
       if (!found || text.length > 2400) return null;
       var raw;
-      try { raw = atob(found[1].replace(/-/g, "+").replace(/_/g, "/")); } catch (e) { return null; }
-      var at = 0;
+      try { raw = atob(found[2].replace(/-/g, "+").replace(/_/g, "/")); } catch (e) { return null; }
+      var at = 0, version = Number(found[1]);
       function byte() {
         if (at >= raw.length) throw new Error("cut off");
         return raw.charCodeAt(at++);
@@ -89,9 +90,9 @@
         for (var i = 0; i < length; i++) out[i] = byte();
         return out;
       }
-      function name() { bytes(4); return cleaned(new TextDecoder().decode(bytes(number()))).slice(0, 24); }
+      function name() { bytes(version === 1 ? 4 : 8); return cleaned(new TextDecoder().decode(bytes(number()))).slice(0, 24); }
       try {
-        if (number() !== 1) return null;
+        if (number() !== version) return null;
         bytes(6);
         var duel = { move: number(), match: number() };
         number(); number();
