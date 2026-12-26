@@ -38,6 +38,7 @@
 
   <div class="card">
     <h2>Have disappear?</h2>
+    <button type="button" class="store copy" id="open" hidden>Open the duel</button>
     <button type="button" class="store copy" id="copy" hidden>Copy the duel</button>
     <ol>
       <li id="step-copy">Copy your friend's whole message.</li>
@@ -200,6 +201,13 @@
       $("duel").hidden = false;
       $("copy").hidden = false;
       $("step-copy").textContent = "Copy the duel with the button above.";
+      // On a phone that knows the game, the link opens it and nobody sees this page. It shows where the phone
+      // doesn't hand links over, so there the button calls the game by its own address (the game's scripts/links.gd).
+      if (/Android|iPhone|iPad/.test(navigator.userAgent) || navigator.maxTouchPoints > 1) {
+        $("open").hidden = false;
+        $("open").addEventListener("click", function () { location.href = "com.favr.disappear:/duel/" + text; });
+        $("step-copy").textContent = "If the game doesn't open, copy the duel.";
+      }
       $("copy").addEventListener("click", function () {
         copy(location.href.split("#")[0] + "#" + text).then(function (done) {
           $("copy").textContent = done ? "Copied. Now open disappear" : "Copy the page's address instead";
