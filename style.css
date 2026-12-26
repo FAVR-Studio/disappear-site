@@ -1,31 +1,138 @@
-@font-face { font-family: "Gluten"; src: url("fonts/Gluten-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
-:root { --bg: #070a12; --panel: #0d1624; --text: #e8f1f5; --dim: #9fb3bf; --cyan: #4eeaf2; --lime: #c6f24e; }
+/* Sunset hills, the look of the game since 0.7.33: cut paper by day, the same places at night for phones in dark mode.
+   The landscapes and the maze come from tools/look/site.js in the game's repository. */
+@font-face { font-family: "Gabarito"; src: url("fonts/Gabarito.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+
+/* Every page is one world of the game. --sky stands behind the words at the top, --paper under everything below it. */
+:root {
+  color-scheme: light dark;
+  --sky: #f0a78e; --ink: #4a2333; --deep: #c25a48; --head: #a8453a; --line: #e68e79;
+  --paper: #fff3e6; --card: #fffaf4; --text: #4a2333; --soft: #74525a; --quiet: #fbe0d2; --main: #4a2333; --on-main: #fff3e6; --rule: #f0d3c2;
+  --top: #fffaf4; --side: #b9543f; --shade: #dd8670;
+  --clean: #2f7d3b; --hits: #b3372f; --sink: 0px;
+}
+.hills { --land: url("look/daily-day.svg"); }
+.duel { --land: url("look/duel-day.svg"); }
+.forest { --land: url("look/support-day.svg"); --sky: #91c9a0; --ink: #133d2c; --text: #1d4030; --soft: #4b6a58; --head: #2c6547; --line: #81b28f; --quiet: #dcefdc; --main: #133d2c; --rule: #cfdfca; --side: #36795a; --shade: #79ba8d; }
+.ocean { --land: url("look/privacy-day.svg"); --sky: #3b6da3; --ink: #f9f0df; --text: #1b3355; --soft: #4c617e; --head: #255288; --line: #7e9fc4; --quiet: #dbe6f0; --main: #12294a; --rule: #cddae6; --side: #14345f; --shade: #2f629b; }
+@media (prefers-color-scheme: dark) {
+  :root, .forest, .ocean {
+    --sky: #262a59; --ink: #f9f0df; --deep: #171937; --head: #ffd894; --line: #15172f;
+    --paper: #20244f; --card: #2c3169; --text: #f1ebdf; --soft: #b9bce2; --quiet: #3a4080; --main: #ffd894; --on-main: #262a59; --rule: #3a4080;
+    --top: #8e95d6; --side: #4a5090; --shade: #1f2350;
+    --clean: #b4dc6a; --hits: #ffab95;
+  }
+  .hills { --land: url("look/daily-night.svg"); }
+  .duel { --land: url("look/duel-night.svg"); }
+  .forest { --land: url("look/support-night.svg"); }
+  .ocean { --land: url("look/privacy-night.svg"); }
+}
+
 * { box-sizing: border-box; }
-html { background: var(--bg); }
-body { margin: 0; color: var(--text); background: var(--bg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
-a { color: var(--cyan); }
-.wordmark { font-family: "Gluten", -apple-system, sans-serif; font-weight: 800; font-size: 56px; line-height: 1; margin: 0 0 8px;
-  background: linear-gradient(90deg, var(--cyan), var(--lime)); -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration: none; display: inline-block; }
-.tagline { color: var(--dim); margin: 0 0 32px; }
-h1 { font-size: 30px; line-height: 1.25; margin: 0 0 4px; }
-h2 { font-size: 20px; margin: 32px 0 8px; color: var(--lime); }
-.updated { color: var(--dim); margin: 0 0 24px; font-size: 15px; }
-.card { background: var(--panel); border-radius: 14px; padding: 18px 20px; margin: 16px 0; }
-.links { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
-.links a { background: var(--panel); border-radius: 12px; padding: 12px 18px; text-decoration: none; font-weight: 600; }
-footer { color: var(--dim); font-size: 14px; margin-top: 48px; border-top: 1px solid #1c2a3a; padding-top: 16px; }
-ul { padding-left: 22px; }
-.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-.store { display: inline-block; border-radius: 12px; padding: 12px 18px; font-weight: 600; text-decoration: none; background: var(--cyan); color: var(--bg); }
-.store.soon { background: transparent; color: var(--dim); border: 1px solid #2a3b4d; }
-.card h2:first-child { margin-top: 0; }
 [hidden] { display: none !important; }
-/* The duel page: the button that copies the duel, the score and the run to beat. */
-.copy { border: 0; font: inherit; font-weight: 700; cursor: pointer; width: 100%; }
-.score { font-size: 24px; font-weight: 700; margin: 0 0 4px; overflow-wrap: anywhere; }
+html { background: var(--sky); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; color: var(--text); background: var(--paper); font: 450 18px/1.55 "Gabarito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--head); text-underline-offset: .16em; text-decoration-thickness: .08em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 3px solid var(--head); outline-offset: 3px; border-radius: 6px; }
+
+/* The top of a page: its world, the title in letters of paper, and an edge of paper torn like the hills. */
+.sky { position: relative; overflow: hidden; background: var(--sky) var(--land) left 50% bottom var(--sink) / max(2400px, 100%) auto no-repeat; color: var(--ink); padding: 36px 20px 236px; text-align: center; }
+.sky::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; background: var(--paper);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='26' viewBox='0 0 720 26'%3E%3Cpath d='M0 14C90 -2 170 1 260 10S430 23 530 23 640 28.2 720 14V26H0Z'/%3E%3C/svg%3E") center bottom / 720px 26px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='26' viewBox='0 0 720 26'%3E%3Cpath d='M0 14C90 -2 170 1 260 10S430 23 530 23 640 28.2 720 14V26H0Z'/%3E%3C/svg%3E") center bottom / 720px 26px repeat-x; }
+.sky > * { position: relative; max-width: 640px; margin-left: auto; margin-right: auto; }
+.sky a { color: inherit; }
+.wordmark { display: inline-block; font-weight: 800; font-size: 54px; line-height: 1; letter-spacing: -.005em; color: var(--top); text-decoration: none; padding: 0 .2em .1em 0; margin: 0 0 14px;
+  text-shadow: 0 .01em var(--side), 0 .02em var(--side), 0 .03em var(--side), 0 .04em var(--side), 0 .05em var(--side), 0 .06em var(--side), 0 .07em var(--side), 0 .08em var(--side), 0 .09em var(--side), 0 .10em var(--side), 0 .11em var(--side), 0 .12em var(--side),
+    .01em .127em var(--shade), .02em .133em var(--shade), .03em .139em var(--shade), .04em .146em var(--shade), .05em .152em var(--shade), .06em .159em var(--shade), .07em .165em var(--shade), .08em .172em var(--shade), .09em .178em var(--shade), .1em .185em var(--shade), .11em .192em var(--shade), .12em .198em var(--shade), .13em .204em var(--shade), .14em .211em var(--shade), .15em .217em var(--shade), .16em .224em var(--shade), .17em .23em var(--shade), .18em .237em var(--shade), .19em .243em var(--shade), .2em .25em var(--shade); }
+.sky a.wordmark { color: var(--top); }
+.tagline { margin-top: 0; margin-bottom: 0; font-weight: 600; text-wrap: balance; color: var(--ink); }
+h1 { font-size: 33px; font-weight: 800; line-height: 1.15; margin: 22px 0 6px; text-wrap: balance; overflow-wrap: anywhere; }
+.updated { margin-top: 0; margin-bottom: 0; text-wrap: balance; }
+
+main { max-width: 680px; margin: 0 auto; padding: 14px 20px 56px; }
+h2 { font-size: 23px; font-weight: 750; line-height: 1.2; margin: 34px 0 8px; color: var(--head); }
+p { margin: 0 0 14px; }
+strong { font-weight: 700; }
+ul { padding-left: 22px; }
+ol { padding-left: 24px; margin: 16px 0 0; }
+li { margin: 0 0 6px; }
+
+/* A sheet of paper on the page, with the shadow the game gives its cards. */
+.card { background: var(--card); border-radius: 22px; padding: 20px 22px; margin: 0 5px 24px 0; box-shadow: 5px 5px 0 var(--line); }
+.card h2:first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+
+/* Buttons: the main one is dark, the quiet one has the tint of the page's world. */
+.store, .links a { display: inline-block; border: 0; border-radius: 16px; padding: 13px 20px; font: inherit; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; background: var(--main); color: var(--on-main); }
+.stores, .links { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 0; }
+.store.soon, .copy:not([hidden]) ~ .copy, .links a { background: var(--quiet); color: var(--text); }
+.store.soon { font-weight: 600; color: var(--soft); }
+.copy { width: 100%; cursor: pointer; margin: 0; }
+.copy + .copy { margin-top: 10px; }
+a.store:active, .copy:active, .links a:active { transform: translateY(2px); }
+
+/* The duel page: the score and the run to beat. */
+.score { font-size: 27px; font-weight: 800; line-height: 1.2; margin: 0 0 6px; overflow-wrap: anywhere; }
 .beat { margin: 0; overflow-wrap: anywhere; }
 .time { white-space: nowrap; }
-.clean { color: #8be36a; }
-.hits { color: #ff8f9c; }
-ol { padding-left: 22px; margin: 14px 0 0; }
+.clean, .hits { font-weight: 700; }
+.clean { color: var(--clean); }
+.hits { color: var(--hits); }
+
+footer { color: var(--soft); font-size: 16px; margin-top: 44px; border-top: 2px solid var(--rule); padding-top: 18px; text-align: center; }
+
+/* Home: a day and a night of the game, over and over. The times are the same as in the maze's own way (m-way in index.html). */
+@property --top { syntax: "<color>"; inherits: true; initial-value: #fffaf4; }
+@property --side { syntax: "<color>"; inherits: true; initial-value: #b9543f; }
+@property --shade { syntax: "<color>"; inherits: true; initial-value: #dd8670; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #4a2333; }
+.home { --land: url("look/home-small-day.svg"); --dark: url("look/home-small-night.svg"); }
+.home .sky { padding: 44px 16px 56px; display: flex; flex-direction: column; align-items: center; min-height: min(92vh, 900px); min-height: min(92svh, 900px); }
+.home .sky::before { content: ""; position: absolute; inset: 0; max-width: none; margin: 0; background: #262a59 var(--dark) left 50% bottom var(--sink) / max(2400px, 100%) auto no-repeat; opacity: 0; }
+.home .wordmark { font-size: clamp(62px, 17.5vw, 116px); margin-bottom: 20px; }
+.home .wordmark span { display: inline-block; }
+.home .tagline { font-size: clamp(19px, 2.2vw, 24px); }
+.home .maze { display: block; width: min(100% + 32px, 640px); max-width: none; height: auto; margin: auto -16px; overflow: visible; }
+.home main { text-align: center; padding-top: 22px; font-size: 20px; }
+.home main > p { text-wrap: balance; }
+.home .links { justify-content: center; }
+@media (max-height: 740px) { .home { --sink: -84px; } }               /* on a short screen the hills stand lower, or the sun hangs before them */
+@media (min-width: 700px) { .home { --land: url("look/home-day.svg"); --dark: url("look/home-night.svg"); } }
+.by-night, .walls.peek, .m-walk { opacity: 0; }
+@media (prefers-color-scheme: dark) {
+  .home .sky::before, .by-night, .walls.peek { opacity: 1; }
+  .by-day, .walls:not(.peek) { display: none; }
+}
+@keyframes m-night { 0%, 20% { opacity: 0; } 28%, 81% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes m-day { 0%, 20% { opacity: 1; } 28%, 81% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@keyframes m-peek { 0%, 20% { opacity: 0; } 27%, 29% { opacity: 1; } 32.4%, 100% { opacity: 0; } }
+@keyframes m-peek-dark { 0%, 27% { opacity: 1; } 31%, 85% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@keyframes m-rest { 0%, 32.9% { opacity: 1; } 33%, 74% { opacity: 0; } 74.1%, 100% { opacity: 1; } }
+@keyframes m-walk { 0%, 32.9% { opacity: 0; } 33%, 74% { opacity: 1; } 74.1%, 100% { opacity: 0; } }
+@keyframes m-step { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes m-in { 0%, 74% { transform: none; } 76.5% { transform: translateY(-22px); } 79% { transform: none; } 82%, 90% { transform: scale(0); } 94% { transform: scale(1.08); } 95.5%, 100% { transform: none; } }
+@keyframes m-letter { 0%, 100% { opacity: 1; transform: none; } 2.4%, 5% { opacity: 0; transform: translateY(.1em); } 9% { opacity: 1; transform: translateY(-.03em); } 10.5% { transform: none; } }
+@keyframes m-title { 0%, 20%, 90%, 100% { --top: #fffaf4; --side: #b9543f; --shade: #dd8670; --ink: #4a2333; } 28%, 81% { --top: #8e95d6; --side: #4a5090; --shade: #1f2350; --ink: #f9f0df; } }
+@media (prefers-reduced-motion: no-preference) {
+  .by-night, .home .sky::before { animation: m-night 15s linear infinite; }
+  .by-day, .walls:not(.peek) { animation: m-day 15s linear infinite; }
+  .walls.peek { animation: m-peek 15s linear infinite; }
+  .m-rest { animation: m-rest 15s linear infinite; }
+  .m-walk { animation: m-walk 15s linear infinite; }
+  .m-one, .m-two { animation: m-step .36s linear infinite; }
+  .m-two { animation-delay: -.18s; }
+  .m-in { animation: m-in 15s ease-in-out infinite; }
+  .home .wordmark span { animation: m-letter 15s ease-in-out infinite; animation-delay: calc(4.3s + var(--i) * .43s); }
+  .home .wordmark, .home .tagline { animation: m-title 15s linear infinite; }
+}
+@media (prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark) {
+  .home .sky::before, .by-night, .home .wordmark, .home .tagline { animation: none; }
+  .walls.peek { animation-name: m-peek-dark; }
+}
+@media (min-width: 700px) {
+  .sky { padding-top: 48px; padding-bottom: 262px; }
+  .home .sky { padding: 56px 20px 64px; }
+  .wordmark { font-size: 66px; }
+  h1 { font-size: 40px; }
+}
